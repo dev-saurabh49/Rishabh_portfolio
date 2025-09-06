@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rishabh Shukla – Portfolio</title>
+
+    <!-- Fonts & Icons -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-theme="dark">
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+      <div class="container py-2">
+        <!-- Brand -->
+        <a
+          class="navbar-brand fw-bold d-flex align-items-center gap-2"
+          href="#home"
+        >
+          <span class="brand-dot"></span>
+          <span style="color: seagreen">Rishabh Shukla</span>
+        </a>
+
+        <!-- Toggler for Mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#vision">Vision</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#achievements">Achievements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#gallery">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonials">Testimonials</a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Theme Picker -->
+    <!-- <button id="themeToggle">Theme</button>
+<div id="themeOptions" style="display:none;">
+  <span class="theme-color" data-theme="red"></span>
+  <span class="theme-color" data-theme="green"></span>
+  <span class="theme-color" data-theme="blue"></span>
+  <span class="theme-color" data-theme="purple"></span>
+</div> -->
+
+    <!-- Floating Theme Toggle -->
+    <!-- Floating Theme Toggle -->
+    <!-- Theme Toggle Button -->
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle-btn">
+      <i class="bx bx-palette"></i>
+    </button>
+
+    <!-- Theme Options -->
+    <div
+      id="themeOptions"
+      style="
+        display: none;
+        position: fixed;
+        top: 70px;
+        right: 20px;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1100;
+      "
+    >
+      <!-- Light & Dark -->
+      <span
+        class="theme-color"
+        data-theme="light"
+        style="
+          background: #f8f9fa;
+          border: 1px solid #ccc;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+      <span
+        class="theme-color"
+        data-theme="dark"
+        style="
+          background: #0d0f14;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+
+      <!-- Colored Themes -->
+      <span
+        class="theme-color"
+        data-theme="red"
+        style="
+          background: red;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+      <span
+        class="theme-color"
+        data-theme="green"
+        style="
+          background: green;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+      <span
+        class="theme-color"
+        data-theme="blue"
+        style="
+          background: blue;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+      <span
+        class="theme-color"
+        data-theme="purple"
+        style="
+          background: purple;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          cursor: pointer;
+        "
+      ></span>
+    </div>
+
+    <header class="hero" id="home">
+      <div class="container text-center">
+        <div class="hero-card">
+          <span class="badge-soft ">Leader – Team 0001</span>
+          <h1>
+            Rishabh Shukla<br /><span class="text-warning"
+              >Public Worker & Thinker</span
+            >
+          </h1>
+          <p class="mt-3">
+            Serving people, building communities and creating positive impact.
+          </p>
+          <a href="#about" class="btn btn-brand mt-1 px-4">Discover More</a>
+        </div>
+      </div>
+    </header>
+
+    <button onclick="scrollToTop()" id="scrollTopBtn" class="scroll-top-btn">
+      <i class="bx bx-up-arrow-alt"></i>
+    </button>
+    <!-- Custom Cursor -->
+<div class="custom-cursor"></div>
+
+
+    <section id="about">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <!-- Left Column (Image) -->
+          <div class="col-md-6 text-center">
+            <img
+              src="./images/rishabh_1.jpg"
+              alt="Rishabh"
+              class="bio-img mb-3"
+            />
+          </div>
+
+          <!-- Right Column (Text) -->
+          <div class="col-md-6">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-lead">
+              I am Rishabh Shukla, a public worker and high thinker from
+              Shravasti. Completed my 12th at SKV Inter College, I believe
+              leadership is service. As leader of <strong>Team 0001</strong>, my
+              mission is to inspire and support communities.
+            </p>
+            <ul class="list-unstyled mt-3 text-start">
+              <li>✔ Passionate about social work</li>
+              <li>✔ Strong leadership skills</li>
+              <li>✔ Dedicated to youth empowerment</li>
+            </ul>
+            <div class="text-center mt-4">
+              <button
+                class="btn btn-brand px-5 py-2 fs-5"
+                onclick="openConnectCard()"
+              >
+                Connect
+              </button>
+            </div>
+            <div id="connectCard" class="connect-popup">
+              <div class="connect-card">
+                <span class="close-btn" onclick="closeConnectCard()"
+                  >&times;</span
+                >
+                <img
+                  src="./images/rishabh_1.jpg"
+                  alt="Rishabh"
+                  class="profile-img"
+                />
+                <h3>Let's Connect</h3>
+                <p>Follow and connect with me on my social platforms:</p>
+                <div class="social-links">
+                  <a href="https://www.facebook.com/share/1HQsQFgXZf/"
+                    ><i class="bx bxl-facebook"></i
+                  ></a>
+                  <a href="#"><i class="bx bxl-linkedin"></i></a>
+                  <a href="https://www.instagram.com/alone___boy___rishabh0001/"
+                    ><i class="bx bxl-instagram"></i
+                  ></a>
+                  <a href="#"><i class="bx bxl-twitter"></i></a>
+                  <a href="#"><i class="bx bxl-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <!-- Left Column (Text) -->
+          <div class="col-md-6">
+            <h2 class="section-title">My Vision</h2>
+            <p class="section-lead">
+              To empower people by leading with compassion, building trust, and
+              driving social change. My vision is to unite youth and communities
+              towards education, health, and environmental well-being.
+            </p>
+            <ul class="list-unstyled mt-3">
+              <li>✔ Education for all</li>
+              <li>✔ Building trust in communities</li>
+              <li>✔ Environmental sustainability</li>
+            </ul>
+          </div>
+
+          <!-- Right Column (Image) -->
+          <div class="col-md-6 text-center">
+            <img src="./images/rishabh_3.jpg" alt="Vision" class="bio-img mb-3" />
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- 
+    <section id="impact">
+      <div class="container">
+        <h2 class="section-title">Community Impact</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="soft-card p-3">
+              <h5>Health Camps</h5>
+              <p>Organized free health check-ups for villages.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="soft-card p-3">
+              <h5>Education Support</h5>
+              <p>Mentorship and material drives for children.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="soft-card p-3">
+              <h5>Clean & Green</h5>
+              <p>Community clean-ups and plantation drives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+    <section id="achievements" class="py-5">
+      <div class="container text-center">
+        <h2 class="section-title">Achievements</h2>
+        <p class="section-lead mb-5 text-center" style="text-align: right;">
+          Rishabh’s journey reflects his dedication to leadership, social work,
+          and inspiring change.
+        </p>
+
+        <div class="row g-4">
+          <!-- Leadership Award -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-trophy achievement-icon"></i>
+              <h5 class="fw-bold">Best Youth Leader 2023</h5>
+              <p class="small">
+                Recognized for outstanding leadership, inspiring youth, and
+                social service in Shravasti.
+              </p>
+            </div>
+          </div>
+
+          <!-- Community Health -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-clinic achievement-icon"></i>
+              <h5 class="fw-bold">Organized 10+ Health Camps</h5>
+              <p class="small">
+                Provided free medical support and awareness to rural families,
+                focusing on preventive healthcare.
+              </p>
+            </div>
+          </div>
+
+          <!-- Environmental Work -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-tree achievement-icon"></i>
+              <h5 class="fw-bold">Planted 1000+ Trees</h5>
+              <p class="small">
+                Led environmental drives and green initiatives to promote
+                sustainability in Shravasti.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <!-- Youth Empowerment -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-group achievement-icon"></i>
+              <h5 class="fw-bold">Youth Empowerment</h5>
+              <p class="small">
+                Founded Team 0001 to inspire young minds, build leadership
+                skills, and encourage teamwork.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education Support -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-book-reader achievement-icon"></i>
+              <h5 class="fw-bold">Education Drives</h5>
+              <p class="small">
+                Helped underprivileged students with mentorship, resources, and
+                motivation for better studies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Social Service -->
+          <div class="col-md-4">
+            <div
+              class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center"
+            >
+              <i class="bx bxs-heart achievement-icon"></i>
+              <h5 class="fw-bold">Community Welfare</h5>
+              <p class="small">
+                Actively involved in awareness campaigns for cleanliness,
+                health, and rural development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-8 text-center">
+            <h2 class="section-title">Educational Background</h2>
+            <p class="section-lead">
+              Rishabh’s academic journey has shaped his leadership and social
+              vision.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <!-- Class 10th -->
+          <div class="timeline-item left">
+            <div class="timeline-content soft-card">
+              <img
+                src="./images/skv1.jpeg"
+                alt="Class 10th"
+                class="timeline-img"
+              />
+              <h5 class="fw-bold">Class 10th</h5>
+              <p class="mb-1">High School</p>
+              <p class="small">
+                Built a strong academic foundation with focus on science and
+                mathematics.
+              </p>
+              <small class="fw-semibold text-warning">Percentage: 75%</small>
+            </div>
+          </div>
+
+          <!-- Class 12th -->
+          <div class="timeline-item right">
+            <div class="timeline-content soft-card">
+              <img
+                src="./images/skv2.jpeg"
+                alt="Class 12th"
+                class="timeline-img"
+              />
+              <h5 class="fw-bold">Class 12th</h5>
+              <p class="mb-1">SKV Inter College, Shravasti</p>
+              <p class="small">
+                Focused on leadership, community activities, and teamwork along
+                with studies.
+              </p>
+              <small class="fw-semibold text-warning">Percentage 71%</small>
+            </div>
+          </div>
+
+          <!-- B.Sc. -->
+          <div class="timeline-item left">
+            <div class="timeline-content soft-card">
+              <img
+                src="./images/r3.jpg"
+                alt="B.Sc. College"
+                class="timeline-img"
+              />
+              <h5 class="fw-bold">Bachelor of Science (B.Sc.)</h5>
+              <!-- <p class="mb-1">[Your College Name]</p> -->
+              <p class="small">
+                Currently pursuing B.Sc. with dedication towards knowledge,
+                research, and leadership.
+              </p>
+              <small class="fw-semibold text-warning">Ongoing</small>
+            </div>
+          </div>
+
+         
+        </div>
+
+        <!-- Highlight Image -->
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container text-center">
+        <h2 class="section-title">My Gallery</h2>
+        <p class="section-lead " style="text-align: right;">
+          Some memorable moments from Rishabh’s journey.
+        </p>
+
+        <div class="gallery-grid mt-4">
+          <div class="gallery-item">
+            <img
+              src="./images/rishabh_1.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/rishabh_2.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r5.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r4.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r6.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r7.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r3.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+          <div class="gallery-item">
+            <img
+              src="./images/r8.jpg"
+              alt="gallery"
+              onclick="openLightbox(this)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox Modal -->
+      <div id="lightbox" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" />
+      </div>
+    </section>
+    <section id="testimonials" class="py-5">
+      <div class="container">
+        <h2 class="section-title text-center mb-4">Testimonials</h2>
+        <p class="section-lead  mb-5" style="text-align: right;">
+          Words from people who have worked with or been inspired by Rishabh.
+        </p>
+
+        <div
+          id="testimonialCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <!-- Testimonial 1 -->
+            <div class="carousel-item active">
+              <div
+                class="testimonial-card soft-card mx-auto p-4 text-center"
+                style="max-width: 700px"
+              >
+                <img
+                  src="./images/pandey.jpeg"
+                  alt="Saurabh Pandey"
+                  class="testimonial-img mb-3"
+                />
+                <p class="mb-3 fst-italic">
+                  “Rishabh’s dedication towards helping society and his
+                  leadership spirit truly motivates the youth of our community.”
+                </p>
+                <h5 class="fw-bold mb-0">Saurabh Pandey</h5>
+                <small class="text-light">Software Developer, Lucknow</small>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="carousel-item">
+              <div
+                class="testimonial-card soft-card mx-auto p-4 text-center"
+                style="max-width: 700px"
+              >
+                <img
+                  src="./images/AbhisheksSi.jpeg"
+                  alt="Abhishek Singh"
+                  class="testimonial-img mb-3"
+                />
+                <p class="mb-3 fst-italic">
+                  “He has an incredible ability to unite people and drive
+                  meaningful change. His positive attitude is infectious.”
+                </p>
+                <h5 class="fw-bold mb-0">Abhishek Singh</h5>
+                <small class="text-light">Student, Chichadi</small>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="carousel-item">
+              <div
+                class="testimonial-card soft-card mx-auto p-4 text-center"
+                style="max-width: 700px"
+              >
+                <img
+                  src="./images/golu.jpeg"
+                  alt="Harsh Chaubey"
+                  class="testimonial-img mb-3"
+                />
+                <p class="mb-3 fst-italic">
+                  “Rishabh is not only a leader but also a friend who listens,
+                  understands, and always supports others.”
+                </p>
+                <h5 class="fw-bold mb-0">Harsh Chaubey</h5>
+                <small class="text-light">Student, Doobkalan</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="prev"
+          >
+            <span
+              class="carousel-control-prev-icon bg-dark rounded-circle p-2"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#testimonialCarousel"
+            data-bs-slide="next"
+          >
+            <span
+              class="carousel-control-next-icon bg-dark rounded-circle p-2"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="cta" class="py-5">
+      <div class="container text-center">
+        <div class="cta-card soft-card p-5">
+          <h2 class="section-title mb-3">Join Team 0001</h2>
+          <p class="section-lead mb-4 text-center ms-5">
+            Be a part of Rishabh’s mission to inspire, empower, and build a
+            better tomorrow. Together, we can bring real change in our
+            communities.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <!-- WhatsApp Join Button -->
+            <a
+              href="https://wa.me/919580526988"
+              target="_blank"
+              class="btn btn-success px-4 py-2"
+            >
+              <i class="bx bxl-whatsapp"></i> Join on WhatsApp
+            </a>
+            <!-- Contact Form Scroll -->
+            <a href="#contact" class="btn btn-brand px-4 py-2">
+              <i class="bx bx-user-plus"></i> Join via Contact Form
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="soft-card p-5">
+              <h2 class="section-title text-center mb-4">Contact Me</h2>
+              <p class="section-lead text-center mb-4">
+                Have a question, idea, or just want to connect? Fill out the
+                form below and I’ll get back to you soon.
+              </p>
+              <!-- ✅ FormSubmit integration -->
+              <form
+                action="https://formsubmit.co/rishabhshukla43558@gmail.com"
+                method="POST"
+              >
+                <!-- FormSubmit hidden settings -->
+                <input type="hidden" name="_captcha" value="false" />
+                <input
+                  type="hidden"
+                  name="_next"
+                  value="http://127.0.0.1:5502/thanks.html"
+                />
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      name="Name"
+                      class="form-control form-control-lg"
+                      placeholder="Your Name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                      type="email"
+                      name="Email"
+                      class="form-control form-control-lg"
+                      placeholder="Your Email"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <input
+                      type="text"
+                      name="Subject"
+                      class="form-control form-control-lg"
+                      placeholder="Subject"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <textarea
+                      name="Message"
+                      class="form-control form-control-lg"
+                      rows="6"
+                      placeholder="Your Message"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="col-12 text-center">
+                    <button class="btn btn-brand px-5 py-2 fs-5" type="submit">
+                      Send Message
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <footer class="footer py-5">
+  <div class="container text-center">
+    <!-- Brand / Name -->
+    <div class="mb-3">
+      <h5 class="fw-bold mb-1">Rishabh Shukla</h5>
+      <span class="text-light">Public Worker & Thinker</span>
+    </div>
+
+    <!-- Social Links -->
+    <div class="mb-3">
+      <a href="https://www.facebook.com/share/1HQsQFgXZf/" target="_blank" class="social-icon mx-2">
+        <i class='bx bxl-facebook'></i>
+      </a>
+      <a href="#" class="social-icon mx-2">
+        <i class='bx bxl-linkedin'></i>
+      </a>
+      <a href="https://www.instagram.com/alone___boy___rishabh0001/" target="_blank" class="social-icon mx-2">
+        <i class='bx bxl-instagram'></i>
+      </a>
+      <a href="#" class="social-icon mx-2">
+        <i class='bx bxl-twitter'></i>
+      </a>
+      <a href="#" class="social-icon mx-2">
+        <i class='bx bxl-github'></i>
+      </a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="small text-light">
+      © <span id="year"></span>  Made with ❤️ by <a target="_blank" class="mb-5" href="https://www.linkedin.com/in/saurabh-pandey-179695296">Saurabh Pandey</a>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>

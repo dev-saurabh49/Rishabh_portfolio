@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rishabh Shukla – Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <style>
+    /* ===============================
+       Theme variables
+    =============================== */
+    :root{
+      --bg: #0d0f14;
+      --card: #121623;
+      --muted: #a7b0c0;
+      --text: #e8ecf3;
+      --brand: #ffd166;
+      --accent:#80b3ff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    [data-theme="light"]{
+      --bg:#f8f9fa;
+      --card:#ffffff;
+      --muted:#495057;
+      --text:#212529;
+    }
+
+    /* ===============================
+       Global
+    =============================== */
+    html,body{
+      margin:0;
+      padding:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1160px}
+
+    /* ===============================
+       Navbar
+    =============================== */
+    .navbar{
+      backdrop-filter: blur(8px);
+      background: rgba(13,15,20,.85);
+    }
+    [data-theme="light"] .navbar{ background: rgba(255,255,255,.9); }
+    .navbar .nav-link{ color:var(--muted); font-weight:500 }
+    .navbar .nav-link.active, .navbar .nav-link:hover{ color:var(--text) }
+    .brand-dot{ width:10px; height:10px; border-radius:50%; background:var(--brand); box-shadow:0 0 12px var(--brand); display:inline-block }
+
+    /* ===============================
+       Hero
+    =============================== */
+    .hero{ position:relative; min-height:100vh; display:grid; place-items:center; background: url('./assets/img/hero-rishabh.jpg') center/cover no-repeat; }
+    .hero::after{ content:""; position:absolute; inset:0; background: rgba(0,0,0,.6); z-index:-1; }
+    [data-theme="light"] .hero::after{ background: rgba(255,255,255,.6); }
+    .hero-card{ background: rgba(255,255,255,.04); padding:32px; border-radius:18px; box-shadow:var(--shadow); text-align:center }
+    .hero-card h1{ font-size: clamp(28px, 6vw, 48px); margin:0; font-weight:800 }
+    .badge-soft{ background: rgba(255,209,102,.12); color:var(--brand); padding:.35rem .7rem; border-radius:999px; display:inline-block; margin-bottom:12px }
+
+    /* ===============================
+       Utilities / Cards / Buttons
+    =============================== */
+    section{ padding:70px 0 }
+    .section-title{ font-size:1.8rem; font-weight:800; margin-bottom:10px }
+    .section-lead{ color:var(--muted); max-width:760px; margin:0 auto 20px }
+    .soft-card{ background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:18px; border:1px solid rgba(255,255,255,.05); color:inherit }
+    .btn-brand{ background:var(--brand); color:#1c1300; font-weight:700; border-radius:10px; border:none }
+    .btn-brand:hover{ background:#ffb703; color:#fff }
+
+    /* ===============================
+       About / Vision images
+    =============================== */
+    .bio-img{ width:100%; max-width:320px; border-radius:20px; border:4px solid var(--brand); box-shadow:var(--shadow); object-fit:cover; display:block; margin:0 auto }
+
+    /* ===============================
+       Impact / Achievements
+    =============================== */
+    .achievement-icon{ font-size:2.4rem; color:var(--brand); margin-bottom:12px }
+
+    /* ===============================
+       Timeline (Education)
+    =============================== */
+    .timeline{ position:relative; max-width:900px; margin:0 auto; padding:10px 0; }
+    .timeline::after{ content:''; position:absolute; width:4px; background:var(--brand); top:0; bottom:0; left:50%; transform:translateX(-50%); }
+    .timeline-item{ width:50%; padding:20px 30px; position:relative; box-sizing:border-box }
+    .timeline-item.left{ left:0; }
+    .timeline-item.right{ left:50%; }
+    .timeline-content{ background:var(--card); padding:18px; border-radius:12px; box-shadow:var(--shadow) }
+    .timeline-item::after{ content:''; position:absolute; width:18px; height:18px; background:var(--brand); border-radius:50%; top:30px; transform:translateY(-50%); border:3px solid var(--card) }
+    .timeline-item.left::after{ right:-9px }
+    .timeline-item.right::after{ left:-9px }
+    .timeline-img{ width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px }
+
+    @media (max-width:768px){
+      .timeline::after{ left:8px }
+      .timeline-item{ width:100%; padding-left:60px; padding-right:30px; margin-bottom:20px }
+      .timeline-item.right{ left:0 }
+      .timeline-item::after{ left:12px; right:auto }
+    }
+
+    /* ===============================
+       Gallery & Lightbox
+    =============================== */
+    .gallery-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:18px; justify-items:center }
+    .gallery-item{ width:250px; height:250px; overflow:hidden; border-radius:12px; box-shadow:var(--shadow) }
+    .gallery-item img{ width:100%; height:100%; object-fit:cover; transition:transform .35s }
+    .gallery-item:hover img{ transform:scale(1.08) }
+    .lightbox{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:9999; padding:40px; align-items:center; justify-content:center }
+    .lightbox img{ max-width:90%; max-height:80vh; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,.6) }
+    .lightbox .close{ position:absolute; top:24px; right:36px; font-size:36px; color:#fff; cursor:pointer }
+
+    /* ===============================
+       Testimonials
+    =============================== */
+    .testimonial-card{ border-radius:18px; padding:24px; background:rgba(255,255,255,.03); box-shadow:var(--shadow) }
+    .testimonial-img{ width:80px; height:80px; border-radius:50%; object-fit:cover; border:3px solid var(--brand) }
+
+    /* ===============================
+       CTA & Contact
+    =============================== */
+    #cta{ background: linear-gradient(135deg, #0d0d1a, #1e1e2f); color:#fff }
+    .cta-card{ background: rgba(255,255,255,.04); padding:36px; border-radius:14px; box-shadow:var(--shadow) }
+
+    .form-control{ background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); color:var(--text) }
+    .form-control:focus{ box-shadow:0 0 0 .2rem rgba(255,209,102,.15); border-color:var(--brand) }
+
+    /* ===============================
+       Floating Buttons
+    =============================== */
+    .theme-toggle-btn{
+      position:fixed; top:20px; right:20px; z-index:1200; width:46px; height:46px;
+      border-radius:50%; border:none; background:seagreen; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,0,0,.25)
+    }
+    @media (max-width:991px){ .theme-toggle-btn{ top:72px } }
+
+    .scroll-top-btn{
+      position:fixed; bottom:20px; right:20px; z-index:1200; width:50px; height:50px;
+      border-radius:50%; border:none; background:var(--brand); color:#111; display:none; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(0,0,0,.25)
+    }
+
+    /* small helpers */
+    .text-muted-soft{ color:var(--muted) }
+    .mb-3-sm { margin-bottom:.75rem }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
+        <span class="brand-dot"></span>
+        <span style="color: seagreen;">Rishabh</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#vision">Vision</a></li>
+          <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- THEME TOGGLE (top-right) -->
+  <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+    <i class="bx bx-moon"></i>
+  </button>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container text-center">
+      <div class="hero-card">
+        <span class="badge-soft">Leader – Team 0001</span>
+        <h1 class="mt-2">Rishabh Shukla<br><span class="text-warning">Public Worker & Thinker</span></h1>
+        <p class="mt-3 text-muted-soft">Serving people, building communities and creating positive impact.</p>
+        <a href="#about" class="btn btn-brand mt-3 px-4">Discover More</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll-to-top button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+    <i class="bx bx-up-arrow-alt" style="font-size:20px"></i>
+  </button>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6 text-center">
+          <img src="./rImg/rishabh_1.jpg" alt="Rishabh" class="bio-img mb-3" />
+        </div>
+        <div class="col-md-6">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-lead">I am Rishabh Shukla, a public worker and high thinker from Shravasti. Completed my 12th at SKV Inter College — I believe leadership is service. As leader of <strong>Team 0001</strong>, my mission is to inspire and support communities.</p>
+          <ul class="list-unstyled mt-3 text-start text-muted-soft">
+            <li>✔ Passionate about social work</li>
+            <li>✔ Strong leadership & people skills</li>
+            <li>✔ Dedicated to youth empowerment</li>
+          </ul>
+
+          <div class="mt-4">
+            <button class="btn btn-brand me-2" onclick="openConnectCard()">Connect</button>
+            <a href="#contact" class="btn btn-ghost">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connect Popup -->
+    <div id="connectCard" class="connect-popup" aria-hidden="true">
+      <div class="connect-card">
+        <span class="close-btn" onclick="closeConnectCard()">&times;</span>
+        <img src="./rImg/rishabh_1.jpg" alt="Rishabh" class="profile-img mb-2" />
+        <h3>Let's Connect</h3>
+        <p class="text-muted-soft">Follow and reach out on any platform below — happy to connect and collaborate.</p>
+        <div class="social-links mt-3">
+          <!-- Replace # with your real links -->
+          <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+          <a href="#" target="_blank" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+          <a href="https://www.instagram.com/alone___boy___rishabh0001/" target="_blank" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+          <a href="#" target="_blank" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+          <a href="#" target="_blank" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h2 class="section-title">My Vision</h2>
+          <p class="section-lead">To empower people by leading with compassion, building trust, and driving social change. My vision is to unite youth and communities towards education, health, and environmental well-being.</p>
+          <ul class="list-unstyled text-muted-soft mt-3">
+            <li>✔ Education for all</li>
+            <li>✔ Community trust & support</li>
+            <li>✔ Environmental sustainability</li>
+          </ul>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="./rImg/rishabh_3.jpg" alt="Vision" class="bio-img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="container">
+      <h2 class="section-title text-center">Community Impact</h2>
+      <p class="section-lead text-center">Selected initiatives and the positive results achieved with the community.</p>
+
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="soft-card h-100 text-center p-4">
+            <i class="bx bxs-user-voice achievement-icon"></i>
+            <h5 class="fw-bold">Awareness Drives</h5>
+            <p class="text-muted-soft small">Health, sanitation and education awareness programs across villages.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="soft-card h-100 text-center p-4">
+            <i class="bx bxs-hand-up achievement-icon"></i>
+            <h5 class="fw-bold">Volunteer Mobilization</h5>
+            <p class="text-muted-soft small">Organized local volunteers for events & campaigns, strengthening teamwork.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="soft-card h-100 text-center p-4">
+            <i class="bx bxs-leaf achievement-icon"></i>
+            <h5 class="fw-bold">Green Initiatives</h5>
+            <p class="text-muted-soft small">Tree plantations and clean-up drives to improve local environment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="container text-center">
+      <h2 class="section-title">Achievements</h2>
+      <p class="section-lead mb-4">Rishabh’s journey reflects his dedication to leadership, social work, and inspiring change.</p>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-trophy achievement-icon'></i>
+            <h5 class="fw-bold">Best Youth Leader 2023</h5>
+            <p class="text-muted-soft small">Recognized for outstanding leadership & social service in Shravasti.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-clinic achievement-icon'></i>
+            <h5 class="fw-bold">10+ Health Camps</h5>
+            <p class="text-muted-soft small">Provided free health checkups and awareness to rural families.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-tree achievement-icon'></i>
+            <h5 class="fw-bold">Planted 1000+ Trees</h5>
+            <p class="text-muted-soft small">Led plantation drives to support sustainability and green cover.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-group achievement-icon'></i>
+            <h5 class="fw-bold">Youth Empowerment</h5>
+            <p class="text-muted-soft small">Founded Team 0001 — training & motivating local youth for action.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-book-reader achievement-icon'></i>
+            <h5 class="fw-bold">Education Drives</h5>
+            <p class="text-muted-soft small">Mentorship & resource support for underprivileged students.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="soft-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+            <i class='bx bxs-heart achievement-icon'></i>
+            <h5 class="fw-bold">Community Welfare</h5>
+            <p class="text-muted-soft small">Awareness campaigns for cleanliness, health & rural development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION (Timeline) -->
+  <section id="education">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title">Educational Background</h2>
+        <p class="section-lead">Rishabh’s academic journey has shaped his leadership and social vision.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content soft-card">
+            <img src="./rImg/rishabh_1.jpg" alt="Class 10th" class="timeline-img">
+            <h5 class="fw-bold">Class 10th</h5>
+            <p class="small">High School — Built strong academic foundation with interest in science & maths.</p>
+            <small class="text-muted-soft">Percentage: 83%</small>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-content soft-card">
+            <img src="./rImg/r3.jpg" alt="Class 12th" class="timeline-img">
+            <h5 class="fw-bold">Class 12th</h5>
+            <p class="small">SKV Inter College, Shravasti — Focused on leadership & community activities.</p>
+            <small class="text-muted-soft">Completed: 2023</small>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-content soft-card">
+            <img src="./rImg/r3.jpg" alt="B.Sc." class="timeline-img">
+            <h5 class="fw-bold">Bachelor of Science (B.Sc.)</h5>
+            <p class="small">[College Name] — Currently pursuing B.Sc. with emphasis on community studies.</p>
+            <small class="text-muted-soft">Ongoing</small>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-content soft-card">
+            <img src="./rImg/ccc.jpg" alt="CCC" class="timeline-img">
+            <h5 class="fw-bold">Course on Computer Concepts (CCC)</h5>
+            <p class="small">NIELIT — Gained digital literacy and basic computer skills.</p>
+            <small class="text-muted-soft">Completed</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container text-center">
+      <h2 class="section-title">My Gallery</h2>
+      <p class="section-lead">Some memorable moments from Rishabh’s journey.</p>
+
+      <div class="gallery-grid mt-4">
+        <div class="gallery-item"><img src="./rImg/rishabh_1.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src="./rImg/rishabh_2.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src="./rImg/rishabh_3.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src="./rImg/rishabh_4.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src="./rImg/rishabh_5.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+        <div class="gallery-item"><img src="./rImg/rishabh_6.jpg" alt="gallery" onclick="openLightbox(this)"></div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox d-flex" style="display:none;">
+      <span class="close" onclick="closeLightbox()">&times;</span>
+      <img id="lightbox-img" src="" alt="Full image">
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container text-center">
+      <h2 class="section-title">Testimonials</h2>
+      <p class="section-lead">Words from people who have worked with or been inspired by Rishabh.</p>
+
+      <div id="testimonialCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="testimonial-card mx-auto p-4" style="max-width:760px;">
+              <img src="./rImg/user1.jpg" alt="Saurabh Pandey" class="testimonial-img mb-3">
+              <p class="fst-italic mb-3">“Rishabh’s dedication towards helping society and his leadership spirit truly motivates the youth of our community.”</p>
+              <h5 class="fw-bold mb-0">Saurabh Pandey</h5>
+              <small class="text-muted-soft">Software Developer, Lucknow</small>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto p-4" style="max-width:760px;">
+              <img src="./rImg/rishabh_1.jpg" alt="Abhishek Singh" class="testimonial-img mb-3">
+              <p class="fst-italic mb-3">“He has an incredible ability to unite people and drive meaningful change.”</p>
+              <h5 class="fw-bold mb-0">Abhishek Singh</h5>
+              <small class="text-muted-soft">Social Worker, Shravasti</small>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="testimonial-card mx-auto p-4" style="max-width:760px;">
+              <img src="./rImg/r3.jpg" alt="Rahul Singh" class="testimonial-img mb-3">
+              <p class="fst-italic mb-3">“Rishabh is not only a leader but also a friend who listens, understands, and always supports others.”</p>
+              <h5 class="fw-bold mb-0">Rahul Singh</h5>
+              <small class="text-muted-soft">Student, Gonda</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container text-center">
+      <div class="cta-card soft-card p-5">
+        <h2 class="section-title mb-2">🚀 Join Team 0001</h2>
+        <p class="section-lead mb-3">Be a part of Rishabh’s mission to inspire, empower, and build a better tomorrow.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="https://wa.me/919580526988" target="_blank" class="btn btn-success px-4 py-2"><i class='bx bxl-whatsapp'></i> Join on WhatsApp</a>
+          <a href="#contact" class="btn btn-brand px-4 py-2"><i class='bx bx-user-plus'></i> Join via Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="soft-card p-5">
+            <h2 class="section-title text-center mb-3">Contact Me</h2>
+            <p class="section-lead text-center mb-3">Have a question, idea, or just want to connect? Fill out the form below.</p>
+
+            <!-- FormSubmit integration -->
+            <form action="https://formsubmit.co/rishabhshukla43558@gmail.com" method="POST">
+              <input type="hidden" name="_captcha" value="false">
+              <!-- replace with your actual live URL for redirect -->
+              <input type="hidden" name="_next" value="http://127.0.0.1:5502/thanks.html">
+
+              <div class="row g-3">
+                <div class="col-md-6"><input type="text" name="Name" class="form-control form-control-lg" placeholder="Your Name" required></div>
+                <div class="col-md-6"><input type="email" name="Email" class="form-control form-control-lg" placeholder="Your Email" required></div>
+                <div class="col-12"><input type="text" name="Subject" class="form-control form-control-lg" placeholder="Subject"></div>
+                <div class="col-12"><textarea name="Message" class="form-control form-control-lg" rows="6" placeholder="Your Message" required></textarea></div>
+                <div class="col-12 text-center"><button class="btn btn-brand px-5 py-2" type="submit">Send Message</button></div>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <div class="small text-muted">© <span id="year"></span> Rishabh Shukla</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ===============================
+       Utilities & Interactions
+    =============================== */
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // THEME: load saved theme
+    (function(){
+      const body = document.body;
+      const toggleBtn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('r_theme');
+      if(saved === 'light'){ body.setAttribute('data-theme','light'); toggleBtn.innerHTML = "<i class='bx bx-sun'></i>"; }
+      else { body.setAttribute('data-theme','dark'); toggleBtn.innerHTML = "<i class='bx bx-moon'></i>"; }
+
+      toggleBtn.addEventListener('click', () => {
+        const current = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', current);
+        localStorage.setItem('r_theme', current);
+        toggleBtn.innerHTML = current === 'light' ? "<i class='bx bx-sun'></i>" : "<i class='bx bx-moon'></i>";
+      });
+    })();
+
+    // SCROLL TO TOP: show/hide and action
+    (function(){
+      const btn = document.getElementById('scrollTopBtn');
+      function check() {
+        if(window.scrollY > 200) btn.style.display = 'flex';
+        else btn.style.display = 'none';
+      }
+      window.addEventListener('scroll', check);
+      // initial
+      check();
+      window.scrollToTop = function(){ window.scrollTo({ top:0, behavior:'smooth' }); };
+      // provide global function name used in HTML button:
+      window.scrollToTop = function(){ window.scrollTo({ top:0, behavior:'smooth' }); };
+      // expose for onclick attribute
+      window.scrollToTop = window.scrollToTop;
+    })();
+
+    // Lightbox (gallery)
+    function openLightbox(img){
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = img.src;
+      lb.style.display = 'flex';
+    }
+    function closeLightbox(){
+      document.getElementById('lightbox').style.display = 'none';
+    }
+
+    // Connect popup
+    function openConnectCard(){ document.getElementById('connectCard').style.display = 'flex'; }
+    function closeConnectCard(){ document.getElementById('connectCard').style.display = 'none'; }
+
+    // Close lightbox on ESC and click outside
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        const lb = document.getElementById('lightbox');
+        if(lb && lb.style.display === 'flex') closeLightbox();
+        const cc = document.getElementById('connectCard');
+        if(cc && cc.style.display === 'flex') closeConnectCard();
+      }
+    });
+    document.getElementById('lightbox').addEventListener('click', function(e){
+      if(e.target === this) closeLightbox();
+    });
+    document.getElementById('connectCard').addEventListener('click', function(e){
+      if(e.target === this) closeConnectCard();
+    });
+
+    // Make Bootstrap carousel autoplay (optional)
+    const testimonialCarouselEl = document.querySelector('#testimonialCarousel');
+    if(testimonialCarouselEl){
+      const carousel = new bootstrap.Carousel(testimonialCarouselEl, { interval: 5000, ride: 'carousel' });
+    }
+  </script>
+</body>
+</html>
